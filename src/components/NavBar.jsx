@@ -55,7 +55,7 @@ const Navbar = () => {
   );
 
   return (
-    <div className="navbar bg-base-100 shadow-lg px-4 md:px-8 border-b border-base-300">
+    <div className="navbar bg-base-100 shadow-lg px-4 md:px-8 border-b border-base-300 sticky top-0 z-50">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden text-primary">

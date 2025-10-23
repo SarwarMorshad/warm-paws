@@ -128,9 +128,9 @@ const ServiceDetails = () => {
           <div className="card-body">
             <h2 className="card-title text-2xl font-bold text-primary mb-4">Book This Service</h2>
 
-            <form onSubmit={handleBooking}>
+            <form onSubmit={handleBooking} className="space-y-4">
               {/* Name Field */}
-              <div className="form-control mb-4">
+              <div className="form-control">
                 <label className="label">
                   <span className="label-text font-semibold">Your Name</span>
                 </label>
@@ -138,7 +138,7 @@ const ServiceDetails = () => {
                   type="text"
                   name="name"
                   placeholder="Enter your name"
-                  className="input input-bordered focus:input-primary"
+                  className="input input-bordered focus:input-primary w-full"
                   value={formData.name}
                   onChange={handleChange}
                   required
@@ -146,7 +146,7 @@ const ServiceDetails = () => {
               </div>
 
               {/* Email Field */}
-              <div className="form-control mb-6">
+              <div className="form-control">
                 <label className="label">
                   <span className="label-text font-semibold">Your Email</span>
                 </label>
@@ -154,7 +154,7 @@ const ServiceDetails = () => {
                   type="email"
                   name="email"
                   placeholder="Enter your email"
-                  className="input input-bordered focus:input-primary"
+                  className="input input-bordered focus:input-primary w-full"
                   value={formData.email}
                   onChange={handleChange}
                   required
@@ -162,7 +162,7 @@ const ServiceDetails = () => {
               </div>
 
               {/* Book Now Button */}
-              <button type="submit" className="btn btn-primary text-white w-full btn-lg">
+              <button type="submit" className="btn btn-primary text-white w-full btn-lg mt-6">
                 Book Now
               </button>
             </form>

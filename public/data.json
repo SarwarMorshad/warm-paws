@@ -124,7 +124,7 @@
       "id": 2,
       "name": "Dr. James Cooper",
       "specialty": "Veterinary Dermatologist",
-      "image": "https://i.postimg.cc/cJtFdSCf/Fake-Doctor.jpg",
+      "image": "https://i.postimg.cc/Yq1m5NgH/doctor-3.avif",
       "experience": "12 years",
       "description": "Specializes in winter skin and paw care for all breeds of pets."
     },
@@ -132,7 +132,7 @@
       "id": 3,
       "name": "Dr. Emily Rodriguez",
       "specialty": "Pet Nutritionist",
-      "image": "https://i.postimg.cc/cJtFdSCf/Fake-Doctor.jpg",
+      "image": "https://i.postimg.cc/65dGkVZg/doctor-2.jpg",
       "experience": "10 years",
       "description": "Focused on winter dietary needs and nutrition plans for optimal pet health."
     },
@@ -140,7 +140,7 @@
       "id": 4,
       "name": "Dr. Michael Chen",
       "specialty": "Emergency Pet Care",
-      "image": "https://i.postimg.cc/cJtFdSCf/Fake-Doctor.jpg",
+      "image": "https://i.postimg.cc/wThsC5Nn/doctor-4.webp",
       "experience": "18 years",
       "description": "Handles winter emergencies including hypothermia and frostbite cases."
     }
@@ -149,7 +149,7 @@
     {
       "id": 1,
       "name": "Jessica Thompson",
-      "image": "https://i.postimg.cc/YqBbkZBc/ME.jpg",
+      "image": "https://i.postimg.cc/zB1scr1X/person-2.avif",
       "rating": 5,
       "comment": "WarmPaws helped my dog stay comfortable all winter! The coat fitting service was excellent and the staff was so caring."
     },
@@ -163,7 +163,7 @@
     {
       "id": 3,
       "name": "Amanda Lee",
-      "image": "https://i.postimg.cc/YqBbkZBc/ME.jpg",
+      "image": "https://i.postimg.cc/4dTDSgRB/person-3.webp",
       "rating": 5,
       "comment": "Professional, caring, and knowledgeable. The nutrition consultation was exactly what we needed for our senior dog."
     }
