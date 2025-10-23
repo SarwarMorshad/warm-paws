@@ -149,7 +149,7 @@ const Register = () => {
                 {/* Name Field */}
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-semibold">Name</span>
+                    <span className="label-text font-semibold mb-2">Name</span>
                   </label>
                   <input
                     type="text"
@@ -171,7 +171,7 @@ const Register = () => {
                 {/* Email Field */}
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-semibold">Email</span>
+                    <span className="label-text font-semibold mb-2">Email</span>
                   </label>
                   <input
                     type="email"
@@ -194,7 +194,7 @@ const Register = () => {
                 {/* Photo URL Field */}
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-semibold">Photo URL</span>
+                    <span className="label-text font-semibold mb-2">Photo URL</span>
                   </label>
                   <input
                     type="url"
@@ -216,7 +216,7 @@ const Register = () => {
                 {/* Password Field */}
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-semibold">Password</span>
+                    <span className="label-text font-semibold mb-2">Password</span>
                   </label>
                   <div className="relative">
                     <input
@@ -246,7 +246,7 @@ const Register = () => {
 
                   {/* Password Requirements */}
                   <label className="label">
-                    <span className="label-text-alt text-accent text-xs">
+                    <span className="label-text-alt text-accent text-xs mt-2">
                       Password must have: Uppercase, Lowercase, Min 6 characters
                     </span>
                   </label>

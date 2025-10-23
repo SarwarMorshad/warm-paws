@@ -94,7 +94,7 @@ const Login = () => {
                 {/* Email Field */}
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-semibold">Email</span>
+                    <span className="label-text font-semibold mb-2">Email</span>
                   </label>
                   <input
                     type="email"
@@ -110,13 +110,13 @@ const Login = () => {
                 {/* Password Field */}
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-semibold">Password</span>
+                    <span className="label-text font-semibold mb-2">Password</span>
                   </label>
                   <div className="relative">
                     <input
                       type={showPassword ? "text" : "password"}
                       placeholder="Enter your password"
-                      className="input input-bordered focus:input-primary w-full pr-10"
+                      className="input input-bordered focus:input-primary w-full pr-10 "
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
@@ -144,7 +144,7 @@ const Login = () => {
                 </div>
 
                 {/* Login Button */}
-                <button type="submit" className="btn btn-primary text-white w-full">
+                <button type="submit" className="btn btn-primary text-white w-full ">
                   Login
                 </button>
               </form>

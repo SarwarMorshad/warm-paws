@@ -115,7 +115,7 @@ const MyProfile = () => {
                     {/* Name */}
                     <div className="form-control">
                       <label className="label">
-                        <span className="label-text font-semibold text-primary">Name</span>
+                        <span className="label-text font-semibold text-primary mb-2">Name</span>
                       </label>
                       <div className="input input-bordered flex items-center bg-base-200 w-full">
                         {user?.displayName || "Not provided"}
@@ -125,7 +125,7 @@ const MyProfile = () => {
                     {/* Email */}
                     <div className="form-control">
                       <label className="label">
-                        <span className="label-text font-semibold text-primary">Email</span>
+                        <span className="label-text font-semibold text-primary mb-2">Email</span>
                       </label>
                       <div className="input input-bordered flex items-center bg-base-200 w-full">
                         {user?.email || "Not provided"}
@@ -135,7 +135,7 @@ const MyProfile = () => {
                     {/* Photo URL */}
                     <div className="form-control">
                       <label className="label">
-                        <span className="label-text font-semibold text-primary">Photo URL</span>
+                        <span className="label-text font-semibold text-primary mb-2">Photo URL</span>
                       </label>
                       <div className="border border-base-300 rounded-lg bg-base-200 p-3 text-sm w-full max-h-20 overflow-y-auto break-all">
                         {user?.photoURL || "Not provided"}
@@ -164,12 +164,12 @@ const MyProfile = () => {
                 </>
               ) : (
                 <>
-                  {/* Edit Mode - Update Form */}
+                  {/*  Update Form */}
                   <form onSubmit={handleUpdateProfile} className="space-y-4">
                     {/* Name Field */}
                     <div className="form-control">
                       <label className="label">
-                        <span className="label-text font-semibold text-primary">Name</span>
+                        <span className="label-text font-semibold text-primary mb-2">Name</span>
                       </label>
                       <input
                         type="text"
@@ -185,7 +185,7 @@ const MyProfile = () => {
                     {/* Photo URL Field */}
                     <div className="form-control">
                       <label className="label">
-                        <span className="label-text font-semibold text-primary">Photo URL</span>
+                        <span className="label-text font-semibold text-primary mb-2">Photo URL</span>
                       </label>
                       <input
                         type="url"
@@ -206,7 +206,7 @@ const MyProfile = () => {
                     {/* Current Email (Read-only) */}
                     <div className="form-control">
                       <label className="label">
-                        <span className="label-text font-semibold text-primary">
+                        <span className="label-text font-semibold text-primary mb-2">
                           Email (Cannot be changed)
                         </span>
                       </label>

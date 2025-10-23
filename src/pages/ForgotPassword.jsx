@@ -1,17 +1,17 @@
 import { useContext, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { Helmet } from "react-helmet-async";
 
 const ForgotPassword = () => {
   const { resetPassword } = useContext(AuthContext);
   const location = useLocation();
+  const navigate = useNavigate();
 
   // Get email from login page if available
   const [email, setEmail] = useState(location.state?.email || "");
   const [loading, setLoading] = useState(false);
-  const [emailSent, setEmailSent] = useState(false);
 
   const handleResetPassword = (e) => {
     e.preventDefault();
@@ -28,8 +28,13 @@ const ForgotPassword = () => {
     resetPassword(email)
       .then(() => {
         toast.success("Password reset email sent! Check your inbox.");
-        setEmailSent(true);
         setLoading(false);
+
+        // Redirect to Gmail after 2 seconds
+        setTimeout(() => {
+          window.open("https://mail.google.com", "_blank");
+          navigate("/login");
+        }, 2000);
       })
       .catch((error) => {
         console.error("Password reset error:", error);
@@ -60,40 +65,17 @@ const ForgotPassword = () => {
               Enter your email address and we'll send you a link to reset your password.
             </p>
 
-            {/* Success Message */}
-            {emailSent && (
-              <div className="alert alert-success mb-4">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="stroke-current shrink-0 h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-                <div>
-                  <h3 className="font-bold">Email Sent!</h3>
-                  <div className="text-xs">Check your inbox for password reset instructions.</div>
-                </div>
-              </div>
-            )}
-
             {/* Reset Password Form */}
             <form onSubmit={handleResetPassword}>
               {/* Email Field */}
               <div className="form-control mb-6">
                 <label className="label">
-                  <span className="label-text font-semibold">Email Address</span>
+                  <span className="label-text font-semibold mb-2">Email Address</span>
                 </label>
                 <input
                   type="email"
                   placeholder="Enter your email"
-                  className="input input-bordered focus:input-primary"
+                  className="input input-bordered focus:input-primary w-full"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -130,9 +112,7 @@ const ForgotPassword = () => {
                 ></path>
               </svg>
               <div className="text-sm">
-                <p>• Check your spam/junk folder if you don't see the email</p>
-                <p>• The reset link will expire in 1 hour</p>
-                <p>• Make sure the email is registered with WarmPaws</p>
+                <p>• Check your spam folder if you don't see the email</p>
               </div>
             </div>
 
