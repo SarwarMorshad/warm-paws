@@ -68,9 +68,9 @@ const MyProfile = () => {
 
   return (
     <div className="min-h-screen bg-base-200 py-12 px-4">
-      <div className="container mx-auto max-w-2xl">
+      <div className="container mx-auto max-w-3xl">
         <div className="card bg-base-100 shadow-2xl border border-base-300">
-          <div className="card-body">
+          <div className="card-body p-6 sm:p-8">
             {/* Title */}
             <h2 className="text-3xl font-bold text-center text-primary mb-8">
               {isEditing ? "Update Profile" : "My Profile"}
@@ -108,7 +108,7 @@ const MyProfile = () => {
                     <label className="label">
                       <span className="label-text font-semibold text-primary">Name</span>
                     </label>
-                    <div className="input input-bordered flex items-center bg-base-200">
+                    <div className="input input-bordered flex items-center bg-base-200 w-full">
                       {user?.displayName || "Not provided"}
                     </div>
                   </div>
@@ -118,7 +118,7 @@ const MyProfile = () => {
                     <label className="label">
                       <span className="label-text font-semibold text-primary">Email</span>
                     </label>
-                    <div className="input input-bordered flex items-center bg-base-200">
+                    <div className="input input-bordered flex items-center bg-base-200 w-full">
                       {user?.email || "Not provided"}
                     </div>
                   </div>
@@ -128,7 +128,7 @@ const MyProfile = () => {
                     <label className="label">
                       <span className="label-text font-semibold text-primary">Photo URL</span>
                     </label>
-                    <div className="input input-bordered flex items-center bg-base-200 text-sm break-all">
+                    <div className="border border-base-300 rounded-lg bg-base-200 p-3 text-sm w-full max-h-20 overflow-y-auto break-all">
                       {user?.photoURL || "Not provided"}
                     </div>
                   </div>
@@ -153,9 +153,9 @@ const MyProfile = () => {
             ) : (
               <>
                 {/* Edit Mode - Update Form */}
-                <form onSubmit={handleUpdateProfile}>
+                <form onSubmit={handleUpdateProfile} className="space-y-4">
                   {/* Name Field */}
-                  <div className="form-control mb-4">
+                  <div className="form-control">
                     <label className="label">
                       <span className="label-text font-semibold text-primary">Name</span>
                     </label>
@@ -163,7 +163,7 @@ const MyProfile = () => {
                       type="text"
                       name="name"
                       placeholder="Enter your name"
-                      className="input input-bordered focus:input-primary"
+                      className="input input-bordered focus:input-primary w-full"
                       value={formData.name}
                       onChange={handleChange}
                       required
@@ -171,7 +171,7 @@ const MyProfile = () => {
                   </div>
 
                   {/* Photo URL Field */}
-                  <div className="form-control mb-6">
+                  <div className="form-control">
                     <label className="label">
                       <span className="label-text font-semibold text-primary">Photo URL</span>
                     </label>
@@ -179,7 +179,7 @@ const MyProfile = () => {
                       type="url"
                       name="photoURL"
                       placeholder="Enter photo URL"
-                      className="input input-bordered focus:input-primary"
+                      className="input input-bordered focus:input-primary w-full"
                       value={formData.photoURL}
                       onChange={handleChange}
                       required
@@ -192,13 +192,13 @@ const MyProfile = () => {
                   </div>
 
                   {/* Current Email (Read-only) */}
-                  <div className="form-control mb-6">
+                  <div className="form-control">
                     <label className="label">
                       <span className="label-text font-semibold text-primary">Email (Cannot be changed)</span>
                     </label>
                     <input
                       type="email"
-                      className="input input-bordered bg-base-200"
+                      className="input input-bordered bg-base-200 w-full"
                       value={user?.email || ""}
                       disabled
                     />
@@ -207,7 +207,7 @@ const MyProfile = () => {
                   <div className="divider"></div>
 
                   {/* Buttons */}
-                  <div className="flex gap-4">
+                  <div className="flex flex-col sm:flex-row gap-4">
                     <button type="submit" className="btn btn-primary text-white flex-1" disabled={loading}>
                       {loading ? (
                         <>
@@ -262,7 +262,7 @@ const MyProfile = () => {
               <div className="space-y-2 text-sm">
                 <p>
                   <span className="font-semibold text-primary">User ID:</span>{" "}
-                  <span className="text-accent">{user?.uid}</span>
+                  <span className="text-accent break-all">{user?.uid}</span>
                 </p>
                 <p>
                   <span className="font-semibold text-primary">Email Verified:</span>{" "}
