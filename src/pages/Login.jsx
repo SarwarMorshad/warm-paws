@@ -29,9 +29,9 @@ const Login = () => {
 
     // Sign in with email and password
     signInUser(email, password)
-      .then((result) => {
+      .then(() => {
         toast.success("Login successful!");
-        console.log("User logged in:", result.user);
+        // console.log("User logged in:", result.user);
         navigate(from, { replace: true });
       })
       .catch((error) => {

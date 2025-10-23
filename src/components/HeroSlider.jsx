@@ -11,19 +11,19 @@ const HeroSlider = () => {
   const slides = [
     {
       id: 1,
-      image: "https://i.ibb.co/pXgbQ5L/hero-1.jpg",
+      image: "https://i.postimg.cc/0jTGN6BF/service-6.avif",
       title: "Keep Your Pets Warm This Winter",
       description: "Professional winter care services for your furry companions",
     },
     {
       id: 2,
-      image: "https://i.ibb.co/Yhg7rMB/hero-2.jpg",
+      image: "https://i.postimg.cc/8c2dCF0y/service-5.jpg",
       title: "Winter Grooming & Paw Care",
       description: "Protect your pet's paws from cold and ice with our expert care",
     },
     {
       id: 3,
-      image: "https://i.ibb.co/zQB5kY8/hero-3.jpg",
+      image: "https://i.postimg.cc/Y05NS4sn/service-4.webp",
       title: "Cozy Winter Outfits",
       description: "Custom-fitted coats and accessories for ultimate comfort",
     },
