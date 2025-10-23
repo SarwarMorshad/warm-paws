@@ -1,0 +1,266 @@
+import { useContext, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
+import { FaGoogle, FaEye, FaEyeSlash } from "react-icons/fa";
+import toast from "react-hot-toast";
+
+const Register = () => {
+  const { createUser, signInWithGoogle, updateUserProfile } = useContext(AuthContext);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    photoURL: "",
+    password: "",
+  });
+  const [showPassword, setShowPassword] = useState(false);
+  const [errors, setErrors] = useState({});
+
+  const navigate = useNavigate();
+
+  // Handle input changes
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+    // Clear error for this field when user types
+    if (errors[e.target.name]) {
+      setErrors({
+        ...errors,
+        [e.target.name]: "",
+      });
+    }
+  };
+
+  // Password validation
+  const validatePassword = (password) => {
+    const errors = [];
+
+    if (password.length < 6) {
+      errors.push("Password must be at least 6 characters long");
+    }
+    if (!/[A-Z]/.test(password)) {
+      errors.push("Password must contain at least one uppercase letter");
+    }
+    if (!/[a-z]/.test(password)) {
+      errors.push("Password must contain at least one lowercase letter");
+    }
+
+    return errors;
+  };
+
+  // Handle form submission
+  const handleRegister = (e) => {
+    e.preventDefault();
+    setErrors({});
+
+    // Validate all fields
+    const newErrors = {};
+
+    if (!formData.name.trim()) {
+      newErrors.name = "Name is required";
+    }
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required";
+    }
+    if (!formData.photoURL.trim()) {
+      newErrors.photoURL = "Photo URL is required";
+    }
+
+    // Password validation
+    const passwordErrors = validatePassword(formData.password);
+    if (passwordErrors.length > 0) {
+      newErrors.password = passwordErrors.join(". ");
+    }
+
+    // If there are validation errors, show them and stop
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    // Create user with email and password
+    createUser(formData.email, formData.password)
+      .then((result) => {
+        console.log("User created:", result.user);
+
+        // Update user profile with name and photo
+        updateUserProfile(formData.name, formData.photoURL)
+          .then(() => {
+            toast.success("Registration successful! Welcome to WarmPaws!");
+            navigate("/");
+          })
+          .catch((error) => {
+            console.error("Profile update error:", error);
+            toast.error("Registration successful, but profile update failed");
+            navigate("/");
+          });
+      })
+      .catch((error) => {
+        console.error("Registration error:", error);
+        if (error.code === "auth/email-already-in-use") {
+          setErrors({ email: "This email is already registered" });
+          toast.error("Email already in use!");
+        } else if (error.code === "auth/invalid-email") {
+          setErrors({ email: "Invalid email address" });
+          toast.error("Invalid email!");
+        } else if (error.code === "auth/weak-password") {
+          setErrors({ password: "Password is too weak" });
+          toast.error("Weak password!");
+        } else {
+          toast.error("Registration failed. Please try again.");
+        }
+      });
+  };
+
+  // Handle Google signup
+  const handleGoogleSignup = () => {
+    signInWithGoogle()
+      .then((result) => {
+        toast.success("Registration successful with Google!");
+        console.log("User signed up with Google:", result.user);
+        navigate("/");
+      })
+      .catch((error) => {
+        console.error("Google signup error:", error);
+        toast.error("Google signup failed!");
+      });
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-base-200 py-12 px-4">
+      <div className="card w-full max-w-md bg-base-100 shadow-2xl">
+        <div className="card-body">
+          {/* Title */}
+          <h2 className="text-3xl font-bold text-center text-primary mb-6">Create Your Account</h2>
+
+          {/* Register Form */}
+          <form onSubmit={handleRegister}>
+            {/* Name Field */}
+            <div className="form-control mb-4">
+              <label className="label">
+                <span className="label-text font-semibold">Name</span>
+              </label>
+              <input
+                type="text"
+                name="name"
+                placeholder="Enter your name"
+                className={`input input-bordered focus:input-primary ${errors.name ? "input-error" : ""}`}
+                value={formData.name}
+                onChange={handleChange}
+              />
+              {errors.name && (
+                <label className="label">
+                  <span className="label-text-alt text-error">{errors.name}</span>
+                </label>
+              )}
+            </div>
+
+            {/* Email Field */}
+            <div className="form-control mb-4">
+              <label className="label">
+                <span className="label-text font-semibold">Email</span>
+              </label>
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                className={`input input-bordered focus:input-primary ${errors.email ? "input-error" : ""}`}
+                value={formData.email}
+                onChange={handleChange}
+              />
+              {errors.email && (
+                <label className="label">
+                  <span className="label-text-alt text-error">{errors.email}</span>
+                </label>
+              )}
+            </div>
+
+            {/* Photo URL Field */}
+            <div className="form-control mb-4">
+              <label className="label">
+                <span className="label-text font-semibold">Photo URL</span>
+              </label>
+              <input
+                type="url"
+                name="photoURL"
+                placeholder="Enter photo URL"
+                className={`input input-bordered focus:input-primary ${errors.photoURL ? "input-error" : ""}`}
+                value={formData.photoURL}
+                onChange={handleChange}
+              />
+              {errors.photoURL && (
+                <label className="label">
+                  <span className="label-text-alt text-error">{errors.photoURL}</span>
+                </label>
+              )}
+            </div>
+
+            {/* Password Field */}
+            <div className="form-control mb-4">
+              <label className="label">
+                <span className="label-text font-semibold">Password</span>
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  placeholder="Enter your password"
+                  className={`input input-bordered focus:input-primary w-full pr-10 ${
+                    errors.password ? "input-error" : ""
+                  }`}
+                  value={formData.password}
+                  onChange={handleChange}
+                  autoComplete="new-password" // Add this line
+                />
+                <button
+                  type="button"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-accent hover:text-primary"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? <FaEyeSlash size={20} /> : <FaEye size={20} />}
+                </button>
+              </div>
+              {errors.password && (
+                <label className="label">
+                  <span className="label-text-alt text-error">{errors.password}</span>
+                </label>
+              )}
+
+              {/* Password Requirements */}
+              <label className="label">
+                <span className="label-text-alt text-accent text-xs">
+                  Password must have: Uppercase, Lowercase, Min 6 characters
+                </span>
+              </label>
+            </div>
+
+            {/* Register Button */}
+            <button type="submit" className="btn btn-primary text-white w-full mb-4">
+              Register
+            </button>
+          </form>
+
+          {/* Divider */}
+          <div className="divider">OR</div>
+
+          {/* Google Signup Button */}
+          <button onClick={handleGoogleSignup} className="btn btn-outline btn-primary w-full mb-4">
+            <FaGoogle className="mr-2" />
+            Continue with Google
+          </button>
+
+          {/* Login Link */}
+          <p className="text-center text-sm text-accent">
+            Already have an account?{" "}
+            <Link to="/login" className="text-secondary font-semibold hover:underline">
+              Login
+            </Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Register;

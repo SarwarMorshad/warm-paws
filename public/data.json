@@ -1,0 +1,171 @@
+{
+  "services": [
+    {
+      "serviceId": 1,
+      "serviceName": "Winter Coat Fitting for Dogs",
+      "providerName": "PawCare Studio",
+      "providerEmail": "info@pawcare.com",
+      "price": 25,
+      "rating": 4.9,
+      "slotsAvailable": 4,
+      "description": "Custom coat fitting and warm outfit options to keep your dog comfortable in the cold. Our expert staff will measure your pet and recommend the perfect winter wear to protect against harsh weather conditions.",
+      "image": "https://i.ibb.co/Q7gVtPF6/service-1.jpg",
+      "category": "Clothing"
+    },
+    {
+      "serviceId": 2,
+      "serviceName": "Winter Grooming & Paw Treatment",
+      "providerName": "CozyPets Grooming",
+      "providerEmail": "hello@cozypets.com",
+      "price": 30,
+      "rating": 4.8,
+      "slotsAvailable": 3,
+      "description": "Professional grooming with moisturizing paw balm and winter-safe shampoo. Includes nail trimming, fur conditioning, and special paw pad protection to prevent cracking in cold weather.",
+      "image": "https://i.ibb.co/60Y29tjF/service-2.jpg",
+      "category": "Grooming"
+    },
+    {
+      "serviceId": 3,
+      "serviceName": "Indoor Pet Exercise & Playtime",
+      "providerName": "ActivePaws Center",
+      "providerEmail": "contact@activepaws.com",
+      "price": 20,
+      "rating": 4.7,
+      "slotsAvailable": 8,
+      "description": "Climate-controlled indoor play sessions to keep your pet active during winter months. Supervised activities, agility courses, and socialization opportunities with other pets in a warm, safe environment.",
+      "image": "https://i.ibb.co/DD3z6wYs/service-2.png",
+      "category": "Exercise"
+    },
+    {
+      "serviceId": 4,
+      "serviceName": "Nutritional Winter Diet Consultation",
+      "providerName": "Healthy Paws Nutrition",
+      "providerEmail": "nutrition@healthypaws.com",
+      "price": 35,
+      "rating": 4.9,
+      "slotsAvailable": 5,
+      "description": "Expert consultation on winter dietary needs for your pet. Learn about calorie adjustments, supplements, and meal plans to maintain optimal health and energy levels during cold months.",
+      "image": "https://i.ibb.co/kVSSyj3J/service-4.webp",
+      "category": "Health"
+    },
+    {
+      "serviceId": 5,
+      "serviceName": "Heated Pet Shelter Setup",
+      "providerName": "Warm Den Solutions",
+      "providerEmail": "info@warmden.com",
+      "price": 45,
+      "rating": 4.8,
+      "slotsAvailable": 2,
+      "description": "Professional installation of heated shelters and cozy sleeping areas for outdoor pets. Includes insulated bedding, weatherproof housing, and safe heating elements to ensure comfort in freezing temperatures.",
+      "image": "https://i.ibb.co/wN9TTYHG/service-5.jpg",
+      "category": "Housing"
+    },
+    {
+      "serviceId": 6,
+      "serviceName": "Winter Wellness Check-up",
+      "providerName": "CareFirst Veterinary",
+      "providerEmail": "vet@carefirst.com",
+      "price": 40,
+      "rating": 5.0,
+      "slotsAvailable": 6,
+      "description": "Comprehensive health examination focusing on winter-related concerns. Includes joint health assessment, skin and coat evaluation, and preventive care recommendations to keep your pet healthy all season long.",
+      "image": "https://i.ibb.co/MxtWJVV5/service-6.jpg",
+      "category": "Veterinary"
+    }
+  ],
+  "winterTips": [
+    {
+      "id": 1,
+      "icon": "🧥",
+      "title": "Dress Warmly",
+      "description": "Provide your pet with a warm coat or sweater, especially for short-haired breeds."
+    },
+    {
+      "id": 2,
+      "icon": "🐾",
+      "title": "Protect Paws",
+      "description": "Use paw balm and booties to protect against ice, salt, and cold surfaces."
+    },
+    {
+      "id": 3,
+      "icon": "🏠",
+      "title": "Warm Shelter",
+      "description": "Ensure outdoor pets have insulated, dry shelter with warm bedding."
+    },
+    {
+      "id": 4,
+      "icon": "💧",
+      "title": "Stay Hydrated",
+      "description": "Keep water bowls from freezing and ensure your pet drinks regularly."
+    },
+    {
+      "id": 5,
+      "icon": "🍖",
+      "title": "Adjust Diet",
+      "description": "Pets may need more calories in winter to maintain body temperature."
+    },
+    {
+      "id": 6,
+      "icon": "⏰",
+      "title": "Limit Outdoor Time",
+      "description": "Reduce walk duration during extreme cold and watch for signs of discomfort."
+    }
+  ],
+  "vets": [
+    {
+      "id": 1,
+      "name": "Dr. Sarah Mitchell",
+      "specialty": "Winter Pet Care Specialist",
+      "image": "https://i.ibb.co/hKq3RpD/vet-1.jpg",
+      "experience": "15 years",
+      "description": "Expert in cold weather pet health and preventive winter care strategies."
+    },
+    {
+      "id": 2,
+      "name": "Dr. James Cooper",
+      "specialty": "Veterinary Dermatologist",
+      "image": "https://i.ibb.co/ZfVvZjH/vet-2.jpg",
+      "experience": "12 years",
+      "description": "Specializes in winter skin and paw care for all breeds of pets."
+    },
+    {
+      "id": 3,
+      "name": "Dr. Emily Rodriguez",
+      "specialty": "Pet Nutritionist",
+      "image": "https://i.ibb.co/qWTnNjB/vet-3.jpg",
+      "experience": "10 years",
+      "description": "Focused on winter dietary needs and nutrition plans for optimal pet health."
+    },
+    {
+      "id": 4,
+      "name": "Dr. Michael Chen",
+      "specialty": "Emergency Pet Care",
+      "image": "https://i.ibb.co/2yLBjJd/vet-4.jpg",
+      "experience": "18 years",
+      "description": "Handles winter emergencies including hypothermia and frostbite cases."
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Jessica Thompson",
+      "image": "https://i.ibb.co/ZNqC5Qm/user-1.jpg",
+      "rating": 5,
+      "comment": "WarmPaws helped my dog stay comfortable all winter! The coat fitting service was excellent and the staff was so caring."
+    },
+    {
+      "id": 2,
+      "name": "David Martinez",
+      "image": "https://i.ibb.co/p3YGmPD/user-2.jpg",
+      "rating": 5,
+      "comment": "The winter grooming service is top-notch. My cat's paws have never been healthier. Highly recommend!"
+    },
+    {
+      "id": 3,
+      "name": "Amanda Lee",
+      "image": "https://i.ibb.co/wMpF8Kr/user-3.jpg",
+      "rating": 5,
+      "comment": "Professional, caring, and knowledgeable. The nutrition consultation was exactly what we needed for our senior dog."
+    }
+  ]
+}
