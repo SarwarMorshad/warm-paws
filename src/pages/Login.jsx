@@ -126,7 +126,7 @@ const Login = () => {
             <div className="text-right mb-4">
               <Link
                 to="/forgot-password"
-                state={{ email }}
+                state={{ email: email }} // Pass email to forgot password page
                 className="text-sm text-secondary hover:underline"
               >
                 Forgot Password?
