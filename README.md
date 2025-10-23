@@ -11,7 +11,7 @@
   [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1.16-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
   [![Vite](https://img.shields.io/badge/Vite-7.1.7-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
   
-  [Live Demo](#) • [Features](#-features) • [Getting Started](#-getting-started) • [Tech Stack](#️-tech-stack)
+  [Live Demo](https://warm-paws-932c4.web.app/) • [Features](#-features) • [Getting Started](#-getting-started) • [Tech Stack](#️-tech-stack)
 
 </div>
 
