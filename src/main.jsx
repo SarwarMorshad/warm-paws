@@ -9,12 +9,12 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import { HelmetProvider } from "react-helmet-async";
 
-// Initialize AOS once
+// Initialize AOS
 AOS.init({
-  duration: 1000, // Animation duration
-  once: true, // Animation happens only once
-  offset: 100, // Offset from trigger point
-  easing: "ease-in-out", // Easing function
+  duration: 1000,
+  once: true,
+  offset: 100,
+  easing: "ease-in-out",
 });
 
 createRoot(document.getElementById("root")).render(
