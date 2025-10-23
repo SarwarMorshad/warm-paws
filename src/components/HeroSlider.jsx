@@ -11,7 +11,7 @@ const HeroSlider = () => {
   const slides = [
     {
       id: 1,
-      image: "https://i.postimg.cc/0jTGN6BF/service-6.avif",
+      image: "https://i.postimg.cc/Y05NS4sn/service-4.webp",
       title: "Keep Your Pets Warm This Winter",
       description: "Professional winter care services for your furry companions",
     },
@@ -23,14 +23,14 @@ const HeroSlider = () => {
     },
     {
       id: 3,
-      image: "https://i.postimg.cc/Y05NS4sn/service-4.webp",
+      image: "https://i.postimg.cc/0jTGN6BF/service-6.avif",
       title: "Cozy Winter Outfits",
       description: "Custom-fitted coats and accessories for ultimate comfort",
     },
   ];
 
   return (
-    <div className="hero-slider mb-12">
+    <div className="hero-slider mb-12" data-aos="fade-down">
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={0}
@@ -48,7 +48,7 @@ const HeroSlider = () => {
           <SwiperSlide key={slide.id}>
             <div className="relative h-[400px] md:h-[500px] lg:h-[600px]">
               <img src={slide.image} alt={slide.title} className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/40 flex items-center justify-center">
+              <div className="absolute inset-0 bg-linear-to-r from-black/70 to-black/40 flex items-center justify-center">
                 <div className="text-center text-white px-4 max-w-3xl">
                   <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-lg">
                     {slide.title}

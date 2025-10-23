@@ -13,7 +13,7 @@ const ServiceCards = () => {
 
   return (
     <div className="container mx-auto px-4 py-12">
-      <div className="text-center mb-10">
+      <div className="text-center mb-10" data-aos="fade-up">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-primary">Popular Winter Care Services</h2>
         <p className="text-accent max-w-2xl mx-auto">
           Browse our selection of premium winter care services designed to keep your pets comfortable,
@@ -22,9 +22,11 @@ const ServiceCards = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {services.map((service) => (
+        {services.map((service, index) => (
           <div
             key={service.serviceId}
+            data-aos="fade-up"
+            data-aos-delay={index * 100}
             className="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 border border-base-300 hover:border-secondary"
           >
             <figure className="h-48 overflow-hidden">
