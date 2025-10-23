@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { FaGoogle, FaEye, FaEyeSlash } from "react-icons/fa";
 import toast from "react-hot-toast";
+import { Helmet } from "react-helmet-async";
 
 const Register = () => {
   const { createUser, signInWithGoogle, updateUserProfile } = useContext(AuthContext);
@@ -82,7 +83,7 @@ const Register = () => {
     // Create user with email and password
     createUser(formData.email, formData.password)
       .then((result) => {
-        console.log("User created:", result.user);
+        // console.log("User created:", result.user);
 
         // Update user profile with name and photo
         updateUserProfile(formData.name, formData.photoURL)
@@ -118,7 +119,7 @@ const Register = () => {
     signInWithGoogle()
       .then((result) => {
         toast.success("Registration successful with Google!");
-        console.log("User signed up with Google:", result.user);
+        // console.log("User signed up with Google:", result.user);
         navigate("/");
       })
       .catch((error) => {
@@ -128,147 +129,156 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-base-200 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="w-full max-w-md">
-        <div className="card bg-base-100 shadow-2xl border border-base-300">
-          <div className="card-body p-6 sm:p-8">
-            {/* Title */}
-            <h2 className="text-3xl font-bold text-center text-primary mb-6">Create Your Account</h2>
+    <>
+      <Helmet>
+        <title>Register - WarmPaws</title>
+        <meta
+          name="description"
+          content="Create your WarmPaws account and get access to premium winter pet care services."
+        />
+      </Helmet>
+      <div className="min-h-screen flex items-center justify-center bg-base-200 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-md">
+          <div className="card bg-base-100 shadow-2xl border border-base-300">
+            <div className="card-body p-6 sm:p-8">
+              {/* Title */}
+              <h2 className="text-3xl font-bold text-center text-primary mb-6">Create Your Account</h2>
 
-            {/* Register Form */}
-            <form onSubmit={handleRegister} className="space-y-4">
-              {/* Name Field */}
-              <div className="form-control">
-                <label className="label">
-                  <span className="label-text font-semibold">Name</span>
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Enter your name"
-                  className={`input input-bordered focus:input-primary w-full ${
-                    errors.name ? "input-error" : ""
-                  }`}
-                  value={formData.name}
-                  onChange={handleChange}
-                />
-                {errors.name && (
+              {/* Register Form */}
+              <form onSubmit={handleRegister} className="space-y-4">
+                {/* Name Field */}
+                <div className="form-control">
                   <label className="label">
-                    <span className="label-text-alt text-error">{errors.name}</span>
+                    <span className="label-text font-semibold">Name</span>
                   </label>
-                )}
-              </div>
-
-              {/* Email Field */}
-              <div className="form-control">
-                <label className="label">
-                  <span className="label-text font-semibold">Email</span>
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Enter your email"
-                  className={`input input-bordered focus:input-primary w-full ${
-                    errors.email ? "input-error" : ""
-                  }`}
-                  value={formData.email}
-                  onChange={handleChange}
-                  autoComplete="email"
-                />
-                {errors.email && (
-                  <label className="label">
-                    <span className="label-text-alt text-error">{errors.email}</span>
-                  </label>
-                )}
-              </div>
-
-              {/* Photo URL Field */}
-              <div className="form-control">
-                <label className="label">
-                  <span className="label-text font-semibold">Photo URL</span>
-                </label>
-                <input
-                  type="url"
-                  name="photoURL"
-                  placeholder="Enter photo URL"
-                  className={`input input-bordered focus:input-primary w-full ${
-                    errors.photoURL ? "input-error" : ""
-                  }`}
-                  value={formData.photoURL}
-                  onChange={handleChange}
-                />
-                {errors.photoURL && (
-                  <label className="label">
-                    <span className="label-text-alt text-error">{errors.photoURL}</span>
-                  </label>
-                )}
-              </div>
-
-              {/* Password Field */}
-              <div className="form-control">
-                <label className="label">
-                  <span className="label-text font-semibold">Password</span>
-                </label>
-                <div className="relative">
                   <input
-                    type={showPassword ? "text" : "password"}
-                    name="password"
-                    placeholder="Enter your password"
-                    className={`input input-bordered focus:input-primary w-full pr-10 ${
-                      errors.password ? "input-error" : ""
+                    type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    className={`input input-bordered focus:input-primary w-full ${
+                      errors.name ? "input-error" : ""
                     }`}
-                    value={formData.password}
+                    value={formData.name}
                     onChange={handleChange}
-                    autoComplete="new-password"
                   />
-                  <button
-                    type="button"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-accent hover:text-primary"
-                    onClick={() => setShowPassword(!showPassword)}
-                  >
-                    {showPassword ? <FaEyeSlash size={20} /> : <FaEye size={20} />}
-                  </button>
+                  {errors.name && (
+                    <label className="label">
+                      <span className="label-text-alt text-error">{errors.name}</span>
+                    </label>
+                  )}
                 </div>
-                {errors.password && (
+
+                {/* Email Field */}
+                <div className="form-control">
                   <label className="label">
-                    <span className="label-text-alt text-error">{errors.password}</span>
+                    <span className="label-text font-semibold">Email</span>
                   </label>
-                )}
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    className={`input input-bordered focus:input-primary w-full ${
+                      errors.email ? "input-error" : ""
+                    }`}
+                    value={formData.email}
+                    onChange={handleChange}
+                    autoComplete="email"
+                  />
+                  {errors.email && (
+                    <label className="label">
+                      <span className="label-text-alt text-error">{errors.email}</span>
+                    </label>
+                  )}
+                </div>
 
-                {/* Password Requirements */}
-                <label className="label">
-                  <span className="label-text-alt text-accent text-xs">
-                    Password must have: Uppercase, Lowercase, Min 6 characters
-                  </span>
-                </label>
-              </div>
+                {/* Photo URL Field */}
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-semibold">Photo URL</span>
+                  </label>
+                  <input
+                    type="url"
+                    name="photoURL"
+                    placeholder="Enter photo URL"
+                    className={`input input-bordered focus:input-primary w-full ${
+                      errors.photoURL ? "input-error" : ""
+                    }`}
+                    value={formData.photoURL}
+                    onChange={handleChange}
+                  />
+                  {errors.photoURL && (
+                    <label className="label">
+                      <span className="label-text-alt text-error">{errors.photoURL}</span>
+                    </label>
+                  )}
+                </div>
 
-              {/* Register Button */}
-              <button type="submit" className="btn btn-primary text-white w-full">
-                Register
+                {/* Password Field */}
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-semibold">Password</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      name="password"
+                      placeholder="Enter your password"
+                      className={`input input-bordered focus:input-primary w-full pr-10 ${
+                        errors.password ? "input-error" : ""
+                      }`}
+                      value={formData.password}
+                      onChange={handleChange}
+                      autoComplete="new-password"
+                    />
+                    <button
+                      type="button"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-accent hover:text-primary"
+                      onClick={() => setShowPassword(!showPassword)}
+                    >
+                      {showPassword ? <FaEyeSlash size={20} /> : <FaEye size={20} />}
+                    </button>
+                  </div>
+                  {errors.password && (
+                    <label className="label">
+                      <span className="label-text-alt text-error">{errors.password}</span>
+                    </label>
+                  )}
+
+                  {/* Password Requirements */}
+                  <label className="label">
+                    <span className="label-text-alt text-accent text-xs">
+                      Password must have: Uppercase, Lowercase, Min 6 characters
+                    </span>
+                  </label>
+                </div>
+
+                {/* Register Button */}
+                <button type="submit" className="btn btn-primary text-white w-full">
+                  Register
+                </button>
+              </form>
+
+              {/* Divider */}
+              <div className="divider my-4">OR</div>
+
+              {/* Google Signup Button */}
+              <button onClick={handleGoogleSignup} className="btn btn-outline btn-primary w-full">
+                <FaGoogle className="mr-2" />
+                Continue with Google
               </button>
-            </form>
 
-            {/* Divider */}
-            <div className="divider my-4">OR</div>
-
-            {/* Google Signup Button */}
-            <button onClick={handleGoogleSignup} className="btn btn-outline btn-primary w-full">
-              <FaGoogle className="mr-2" />
-              Continue with Google
-            </button>
-
-            {/* Login Link */}
-            <p className="text-center text-sm text-accent mt-4">
-              Already have an account?{" "}
-              <Link to="/login" className="text-secondary font-semibold hover:underline">
-                Login
-              </Link>
-            </p>
+              {/* Login Link */}
+              <p className="text-center text-sm text-accent mt-4">
+                Already have an account?{" "}
+                <Link to="/login" className="text-secondary font-semibold hover:underline">
+                  Login
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

@@ -7,6 +7,7 @@ import AuthProvider from "./provider/AuthProvider";
 import { Toaster } from "react-hot-toast";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { HelmetProvider } from "react-helmet-async";
 
 // Initialize AOS once
 AOS.init({
@@ -18,9 +19,11 @@ AOS.init({
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <AuthProvider>
-      <RouterProvider router={router} />
-      <Toaster position="top-center" />
-    </AuthProvider>
+    <HelmetProvider>
+      <AuthProvider>
+        <RouterProvider router={router} />
+        <Toaster position="top-center" />
+      </AuthProvider>
+    </HelmetProvider>
   </StrictMode>
 );

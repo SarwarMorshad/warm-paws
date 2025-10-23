@@ -47,8 +47,8 @@ const Footer = () => {
             <h3 className="footer-title text-lg font-bold mb-4 text-primary">Contact Us</h3>
             <ul className="space-y-2 text-sm text-accent">
               <li>📧 Email: info@warmpaws.com</li>
-              <li>📞 Phone: +1 (555) 123-4567</li>
-              <li>📍 Address: 123 Pet Street, NY 10001</li>
+              <li>📞 Phone: +49 12 3456 789</li>
+              <li>📍 Address: unknown Pet Street, Ber 10001</li>
               <li>🕒 Mon-Sat: 9AM - 6PM</li>
             </ul>
           </div>
