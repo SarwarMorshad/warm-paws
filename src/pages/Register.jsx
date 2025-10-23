@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
-import { FaGoogle, FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaGoogle, FaEye, FaEyeSlash, FaCheck, FaTimes } from "react-icons/fa";
 import toast from "react-hot-toast";
 import { Helmet } from "react-helmet-async";
 
@@ -15,20 +15,40 @@ const Register = () => {
   });
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
+  const [passwordFocused, setPasswordFocused] = useState(false);
+
+  // Password validation state
+  const [passwordValidation, setPasswordValidation] = useState({
+    minLength: false,
+    hasUpperCase: false,
+    hasLowerCase: false,
+  });
 
   const navigate = useNavigate();
 
   // Handle input changes
   const handleChange = (e) => {
+    const { name, value } = e.target;
+
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [name]: value,
     });
+
+    // Real-time password validation
+    if (name === "password") {
+      setPasswordValidation({
+        minLength: value.length >= 6,
+        hasUpperCase: /[A-Z]/.test(value),
+        hasLowerCase: /[a-z]/.test(value),
+      });
+    }
+
     // Clear error for this field when user types
-    if (errors[e.target.name]) {
+    if (errors[name]) {
       setErrors({
         ...errors,
-        [e.target.name]: "",
+        [name]: "",
       });
     }
   };
@@ -83,8 +103,6 @@ const Register = () => {
     // Create user with email and password
     createUser(formData.email, formData.password)
       .then((result) => {
-        // console.log("User created:", result.user);
-
         // Update user profile with name and photo
         updateUserProfile(formData.name, formData.photoURL)
           .then(() => {
@@ -119,7 +137,6 @@ const Register = () => {
     signInWithGoogle()
       .then((result) => {
         toast.success("Registration successful with Google!");
-        // console.log("User signed up with Google:", result.user);
         navigate("/");
       })
       .catch((error) => {
@@ -228,6 +245,8 @@ const Register = () => {
                       }`}
                       value={formData.password}
                       onChange={handleChange}
+                      onFocus={() => setPasswordFocused(true)}
+                      onBlur={() => setPasswordFocused(false)}
                       autoComplete="new-password"
                     />
                     <button
@@ -238,18 +257,67 @@ const Register = () => {
                       {showPassword ? <FaEyeSlash size={20} /> : <FaEye size={20} />}
                     </button>
                   </div>
+
+                  {/* Interactive Password Validation */}
+                  {(passwordFocused || formData.password) && (
+                    <div className="mt-3 p-3 bg-base-200 rounded-lg space-y-2">
+                      <p className="text-xs font-semibold text-primary mb-2">Password must contain:</p>
+
+                      {/* Minimum Length */}
+                      <div className="flex items-center gap-2">
+                        {passwordValidation.minLength ? (
+                          <FaCheck className="text-success text-sm" />
+                        ) : (
+                          <FaTimes className="text-error text-sm" />
+                        )}
+                        <span
+                          className={`text-xs ${
+                            passwordValidation.minLength ? "text-success font-semibold" : "text-accent"
+                          }`}
+                        >
+                          At least 6 characters
+                        </span>
+                      </div>
+
+                      {/* Uppercase Letter */}
+                      <div className="flex items-center gap-2">
+                        {passwordValidation.hasUpperCase ? (
+                          <FaCheck className="text-success text-sm" />
+                        ) : (
+                          <FaTimes className="text-error text-sm" />
+                        )}
+                        <span
+                          className={`text-xs ${
+                            passwordValidation.hasUpperCase ? "text-success font-semibold" : "text-accent"
+                          }`}
+                        >
+                          One uppercase letter (A-Z)
+                        </span>
+                      </div>
+
+                      {/* Lowercase Letter */}
+                      <div className="flex items-center gap-2">
+                        {passwordValidation.hasLowerCase ? (
+                          <FaCheck className="text-success text-sm" />
+                        ) : (
+                          <FaTimes className="text-error text-sm" />
+                        )}
+                        <span
+                          className={`text-xs ${
+                            passwordValidation.hasLowerCase ? "text-success font-semibold" : "text-accent"
+                          }`}
+                        >
+                          One lowercase letter (a-z)
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
                   {errors.password && (
                     <label className="label">
                       <span className="label-text-alt text-error">{errors.password}</span>
                     </label>
                   )}
-
-                  {/* Password Requirements */}
-                  <label className="label">
-                    <span className="label-text-alt text-accent text-xs mt-2">
-                      Password must have: Uppercase, Lowercase, Min 6 characters
-                    </span>
-                  </label>
                 </div>
 
                 {/* Register Button */}
