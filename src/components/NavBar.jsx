@@ -107,7 +107,6 @@ const Navbar = () => {
               >
                 <li className="menu-title px-4 py-2">
                   <span className="text-primary font-bold">{user?.displayName || "User"}</span>
-                  <span className="text-xs text-accent">{user?.email}</span>
                 </li>
                 <li className="border-t border-base-300 my-1"></li>
                 <li>

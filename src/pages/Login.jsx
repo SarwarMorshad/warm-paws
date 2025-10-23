@@ -29,9 +29,9 @@ const Login = () => {
 
     // Sign in with email and password
     signInUser(email, password)
-      .then(() => {
+      .then((result) => {
         toast.success("Login successful!");
-        // console.log("User logged in:", result.user);
+        console.log("User logged in:", result.user);
         navigate(from, { replace: true });
       })
       .catch((error) => {
@@ -66,95 +66,97 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-base-200 py-12 px-4">
-      <div className="card w-full max-w-md bg-base-100 shadow-2xl">
-        <div className="card-body">
-          {/* Title */}
-          <h2 className="text-3xl font-bold text-center text-primary mb-6">Login to WarmPaws</h2>
+    <div className="min-h-screen flex items-center justify-center bg-base-200 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-md">
+        <div className="card bg-base-100 shadow-2xl border border-base-300">
+          <div className="card-body p-6 sm:p-8">
+            {/* Title */}
+            <h2 className="text-3xl font-bold text-center text-primary mb-6">Login to WarmPaws</h2>
 
-          {/* Error Message */}
-          {error && (
-            <div className="alert alert-error mb-4">
-              <span>{error}</span>
-            </div>
-          )}
-
-          {/* Login Form */}
-          <form onSubmit={handleLogin}>
-            {/* Email Field */}
-            <div className="form-control mb-4">
-              <label className="label">
-                <span className="label-text font-semibold">Email</span>
-              </label>
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="input input-bordered focus:input-primary"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
-                required
-              />
-            </div>
-
-            {/* Password Field */}
-            <div className="form-control mb-2">
-              <label className="label">
-                <span className="label-text font-semibold">Password</span>
-              </label>
-              <div className="relative">
-                <input
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  className="input input-bordered focus:input-primary w-full pr-10"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="current-password"
-                  required
-                />
-                <button
-                  type="button"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-accent hover:text-primary"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? <FaEyeSlash size={20} /> : <FaEye size={20} />}
-                </button>
+            {/* Error Message */}
+            {error && (
+              <div className="alert alert-error mb-4">
+                <span className="text-sm">{error}</span>
               </div>
-            </div>
+            )}
 
-            {/* Forgot Password Link */}
-            <div className="text-right mb-4">
-              <Link
-                to="/forgot-password"
-                state={{ email: email }} // Pass email to forgot password page
-                className="text-sm text-secondary hover:underline"
-              >
-                Forgot Password?
-              </Link>
-            </div>
+            {/* Login Form */}
+            <form onSubmit={handleLogin} className="space-y-4">
+              {/* Email Field */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-semibold">Email</span>
+                </label>
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  className="input input-bordered focus:input-primary w-full"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  autoComplete="email"
+                />
+              </div>
 
-            {/* Login Button */}
-            <button type="submit" className="btn btn-primary text-white w-full mb-4">
-              Login
+              {/* Password Field */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-semibold">Password</span>
+                </label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter your password"
+                    className="input input-bordered focus:input-primary w-full pr-10"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    autoComplete="current-password"
+                  />
+                  <button
+                    type="button"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-accent hover:text-primary"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? <FaEyeSlash size={20} /> : <FaEye size={20} />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Forgot Password Link */}
+              <div className="text-right">
+                <Link
+                  to="/forgot-password"
+                  state={{ email: email }}
+                  className="text-sm text-secondary hover:underline"
+                >
+                  Forgot Password?
+                </Link>
+              </div>
+
+              {/* Login Button */}
+              <button type="submit" className="btn btn-primary text-white w-full">
+                Login
+              </button>
+            </form>
+
+            {/* Divider */}
+            <div className="divider my-4">OR</div>
+
+            {/* Google Login Button */}
+            <button onClick={handleGoogleLogin} className="btn btn-outline btn-primary w-full">
+              <FaGoogle className="mr-2" />
+              Continue with Google
             </button>
-          </form>
 
-          {/* Divider */}
-          <div className="divider">OR</div>
-
-          {/* Google Login Button */}
-          <button onClick={handleGoogleLogin} className="btn btn-outline btn-primary w-full mb-4">
-            <FaGoogle className="mr-2" />
-            Continue with Google
-          </button>
-
-          {/* Signup Link */}
-          <p className="text-center text-sm text-accent">
-            Don't have an account?{" "}
-            <Link to="/register" className="text-secondary font-semibold hover:underline">
-              Sign Up
-            </Link>
-          </p>
+            {/* Signup Link */}
+            <p className="text-center text-sm text-accent mt-4">
+              Don't have an account?{" "}
+              <Link to="/register" className="text-secondary font-semibold hover:underline">
+                Login
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>
